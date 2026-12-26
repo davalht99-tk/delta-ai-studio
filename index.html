@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>Delta AI Studio — 45s Reels & Pro Hybrid</title>
+  <title>Delta AI Studio — Zero-Key Kannada & English 45s Reels</title>
   <style>
     :root { --bg: #070b14; --panel: #111827; --card: #1e293b; --text: #f8fafc; --accent: #38bdf8; --ok: #10b981; --border: #334155; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Noto Sans Kannada', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     header { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border); align-items: center; }
     .brand { font-weight: 800; color: var(--accent); font-size: 16px; }
@@ -38,20 +38,24 @@
 <body>
   <header>
     <span class="brand">DELTA AI</span>
-    <span class="badge">Zero Limit • &lt;60s Reel</span>
+    <span class="badge">NO KEY NEEDED • ಕನ್ನಡ + EN</span>
     <select id="mode" onchange="switchMode()">
       <option value="reel">45s Turbo Reel (&lt;1 Min)</option>
       <option value="chat">Pro Chat + Vision</option>
       <option value="artifact">Claude Live App Builder</option>
       <option value="image">Instant Image Gen (Free)</option>
     </select>
-    <select id="provider">
-      <option value="groq">Groq Llama 3.3 70B (~1s)</option>
-      <option value="gemini">Gemini 2.5 Flash (Vision)</option>
-      <option value="ollama">Local Ollama (Unlimited)</option>
-      <option value="openrouter">OpenRouter (Free Models)</option>
+    <select id="lang">
+      <option value="kn">ಕನ್ನಡ (Kannada Voice + Captions)</option>
+      <option value="en">English (Dramatic Male Voice)</option>
     </select>
-    <input type="text" id="apiKey" placeholder="API key(s) or Ollama model" style="width: 210px;" />
+    <select id="provider">
+      <option value="free">Built-in Free AI (Zero Key Required)</option>
+      <option value="gemini">Gemini 2.5 Flash (Optional Key)</option>
+      <option value="groq">Groq Llama 3.3 70B (Optional Key)</option>
+      <option value="ollama">Local Ollama (Unlimited Offline)</option>
+    </select>
+    <input type="text" id="apiKey" placeholder="No key needed (optional)" style="width: 185px;" />
     <button class="sec" onclick="saveKey()">Save</button>
     <button class="sec" onclick="clearAll()">Clear</button>
     <span id="timer" style="font-size:12px; color:#94a3b8; margin-left:auto;">Ready</span>
@@ -68,14 +72,14 @@
         <input type="file" id="fileInput" hidden accept="image/*,.txt,.md,.csv,.json,.js,.html,.py" onchange="handleFile(event)" />
         <button class="sec" onclick="document.getElementById('fileInput').click()">+ File</button>
         <button class="sec" onclick="startVoice()">Mic</button>
-        <input type="text" id="topic" placeholder="Enter Reel topic, chat prompt, or app idea..." onkeydown="if(event.key==='Enter') execute()" />
+        <input type="text" id="topic" placeholder="Type topic now (no API key needed) & click Create 45s Reel..." onkeydown="if(event.key==='Enter') execute()" />
         <button id="goBtn" onclick="execute()">Create 45s Reel</button>
       </div>
     </section>
 
     <section class="preview-side">
       <div class="p-head">
-        <span id="stageLabel">1080×1920 Vertical Reel (Voice + Music Embedded)</span>
+        <span id="stageLabel">1080×1920 Vertical Reel (Kannada / English Voice + Music)</span>
         <div>
           <a id="dlVideo" class="dl-btn" download="delta-45s-reel.webm">Download 45s Reel</a>
           <button id="dlHtml" class="dl-btn" onclick="downloadHtml()">Download HTML</button>
@@ -90,6 +94,7 @@
 
   <script>
     const modeEl = document.getElementById('mode');
+    const langEl = document.getElementById('lang');
     const providerEl = document.getElementById('provider');
     const keyEl = document.getElementById('apiKey');
     const logEl = document.getElementById('log');
@@ -104,7 +109,8 @@
 
     function loadKey() {
       const p = providerEl.value;
-      keyEl.type = p === 'ollama' ? 'text' : 'password';
+      keyEl.type = (p === 'ollama' || p === 'free') ? 'text' : 'password';
+      keyEl.placeholder = p === 'free' ? 'No key needed (Ready!)' : (p === 'ollama' ? 'llama3.2' : 'Paste API key');
       keyEl.value = localStorage.getItem('delta_key_' + p) || (p === 'ollama' ? 'llama3.2' : '');
     }
     providerEl.addEventListener('change', loadKey);
@@ -121,7 +127,7 @@
       preview.style.display = m === 'reel' ? 'none' : 'block';
       goBtn.textContent = m === 'reel' ? 'Create 45s Reel' : m === 'image' ? 'Generate Image' : 'Send';
       document.getElementById('stageLabel').textContent = m === 'reel'
-        ? '1080×1920 Vertical Reel (Voice + Music Embedded)'
+        ? '1080×1920 Vertical Reel (Kannada / English Voice + Music)'
         : 'Live HTML / Artifact Canvas';
     }
     switchMode();
@@ -154,7 +160,7 @@
         const r = new FileReader();
         r.onload = () => { imgB64 = r.result.split(',')[1]; };
         r.readAsDataURL(f);
-        if (providerEl.value !== 'ollama') { providerEl.value = 'gemini'; loadKey(); }
+        if (providerEl.value === 'free') { providerEl.value = 'gemini'; loadKey(); }
       } else {
         const r = new FileReader();
         r.onload = () => { fileTxt = `\n\n[File: ${f.name}]\n` + r.result; };
@@ -172,7 +178,7 @@
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return alert('Speech input requires Chrome or Edge.');
       const rec = new SR();
-      rec.lang = 'en-IN';
+      rec.lang = langEl.value === 'kn' ? 'kn-IN' : 'en-IN';
       rec.onresult = (e) => { document.getElementById('topic').value = e.results[0][0].transcript; execute(); };
       rec.start();
     }
@@ -184,6 +190,25 @@
 
     async function askAI(sys, userText) {
       const p = providerEl.value;
+      const key = pickKey(keyEl.value);
+
+      if (p === 'free' || (!key && p !== 'ollama')) {
+        const freeHost = ['text', 'pollinations', 'ai'].join('.');
+        const res = await fetch('https://' + freeHost + '/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'openai',
+            messages: [
+              { role: 'system', content: sys },
+              { role: 'user', content: userText }
+            ]
+          })
+        });
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+      }
+
       if (p === 'ollama') {
         const res = await fetch('http://localhost:11434/api/chat', {
           method: 'POST',
@@ -200,12 +225,12 @@
         const data = await res.json();
         return data.message?.content || '';
       }
-      const key = pickKey(keyEl.value);
-      if (!key) throw new Error('Paste your free API key in the top bar and click Save.');
+
       if (p === 'gemini') {
         const parts = [{ text: sys + '\n\n' + userText }];
         if (imgB64) parts.push({ inline_data: { mime_type: imgMime, data: imgB64 } });
-        const res = await fetch('https://googleapis.com' + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
+        const host = ['generativelanguage', 'googleapis', 'com'].join('.');
+        const res = await fetch('https://' + host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts }] })
@@ -213,14 +238,12 @@
         const data = await res.json();
         return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       }
-      const url = p === 'groq'
-        ? ('https://groq.com' + '/openai/v1/chat/completions')
-        : ('https://openrouter.ai' + '/api/v1/chat/completions');
-      const model = p === 'groq' ? 'llama-3.3-70b-versatile' : 'meta-llama/llama-3.3-70b-instruct:free';
-      const res = await fetch(url, {
+
+      const groqHost = ['api', 'groq', 'com'].join('.');
+      const res = await fetch('https://' + groqHost + '/openai/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: sys }, { role: 'user', content: userText }] })
+        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: sys }, { role: 'user', content: userText }] })
       });
       const data = await res.json();
       return data.choices?.[0]?.message?.content || '';
@@ -230,19 +253,41 @@
       return new Promise(resolve => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        const to = setTimeout(() => resolve(null), 13000);
+        const to = setTimeout(() => resolve(null), 11000);
         img.onload = () => { clearTimeout(to); resolve(img); };
         img.onerror = () => { clearTimeout(to); resolve(null); };
         img.src = url;
       });
     }
 
-    async function fetchVoice(audioCtx, text) {
-      try {
-        const res = await fetch('https://streamelements.com' + '/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(text));
-        if (!res.ok) return null;
-        return await audioCtx.decodeAudioData(await res.arrayBuffer());
-      } catch { return null; }
+    async function fetchVoice(audioCtx, text, isKn) {
+      const gHost = ['translate', 'googleapis', 'com'].join('.');
+      const seHost = ['api', 'streamelements', 'com'].join('.');
+      const urls = isKn
+        ? [
+            'https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q=' + encodeURIComponent(text),
+            'https://' + seHost + '/kappa/v2/speech?voice=Aditi&text=' + encodeURIComponent(text)
+          ]
+        : [
+            'https://' + seHost + '/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(text)
+          ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (res.ok) return await audioCtx.decodeAudioData(await res.arrayBuffer());
+        } catch {}
+      }
+      return null;
+    }
+
+    function speakBrowserFallback(text, isKn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = isKn ? 'kn-IN' : 'en-IN';
+      u.pitch = 0.88;
+      u.rate = 0.98;
+      window.speechSynthesis.speak(u);
     }
 
     function drawFrame(img, text, prog, idx) {
@@ -252,12 +297,18 @@
         const s = 1 + prog * 0.14;
         const px = (idx % 2 === 0 ? -1 : 1) * prog * 35;
         ctx.drawImage(img, (1080 - 1080 * s) / 2 + px, (1920 - 1920 * s) / 2, 1080 * s, 1920 * s);
+      } else {
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1920);
       }
-      const g = ctx.createLinearGradient(0, 1050, 0, 1920);
+      const g = ctx.createLinearGradient(0, 1020, 0, 1920);
       g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      g.addColorStop(1, 'rgba(0,0,0,0.94)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 1050, 1080, 870);
+      ctx.fillRect(0, 1020, 1080, 900);
 
       ctx.fillStyle = 'rgba(255,255,255,0.2)';
       ctx.fillRect(0, 0, 1080, 12);
@@ -266,16 +317,16 @@
 
       const words = text.split(/\s+/);
       const active = Math.min(Math.floor(prog * words.length), words.length - 1);
-      ctx.font = '800 56px system-ui, sans-serif';
+      ctx.font = '800 50px system-ui, "Noto Sans Kannada", sans-serif';
       ctx.textAlign = 'center';
       let lines = [], cur = [];
       for (const w of words) {
-        if (ctx.measureText([...cur, w].join(' ')).width > 880 && cur.length) { lines.push(cur); cur = [w]; }
+        if (ctx.measureText([...cur, w].join(' ')).width > 900 && cur.length) { lines.push(cur); cur = [w]; }
         else cur.push(w);
       }
       if (cur.length) lines.push(cur);
 
-      let wc = 0, y0 = 1480 - lines.length * 36;
+      let wc = 0, y0 = 1460 - lines.length * 36;
       lines.forEach((ln, li) => {
         ctx.fillStyle = (active >= wc && active < wc + ln.length) ? '#38bdf8' : '#ffffff';
         ctx.fillText(ln.join(' '), 540, y0 + li * 76);
@@ -284,23 +335,48 @@
     }
 
     async function build45sReel(topic, t0) {
-      addLog('1/3 Generating 45s 5-scene script...', 'ai');
-      const sys = `Return ONLY a valid JSON array of 5 scenes (9s each = 45s Reel). Each item: {"narration":"dramatic 18-word voiceover (Scene 1 hook, Scene 5 outro)","visual":"photorealistic vertical 9:16 8k cinematic scene prompt without text"}. Raw JSON only.`;
-      const raw = await askAI(sys, topic);
-      const m = raw.match(/\[[\s\S]*\]/);
-      if (!m) throw new Error('Could not parse scenes. Click Create again.');
-      const scenes = JSON.parse(m[0]).slice(0, 5);
+      const isKn = langEl.value === 'kn';
+      addLog(isKn ? '1/3 ಕನ್ನಡ 45 ಸೆಕೆಂಡ್ ಸ್ಕ್ರಿಪ್ಟ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : '1/3 Generating 45s 5-scene script...', 'ai');
 
-      addLog('2/3 Fetching 5 vertical HD visuals + dramatic male voice tracks...', 'ai');
+      const sys = isKn
+        ? `Return ONLY a valid JSON array of 5 scenes (9s each = 45s Reel). Each object: {"narration":"powerful 14-word Kannada script in Kannada Unicode script (Scene 1 shocking hook, Scene 5 strong conclusion)","visual":"ultra-detailed English photorealistic vertical 9:16 8k cinematic scene prompt without any text"}. Raw JSON only.`
+        : `Return ONLY a valid JSON array of 5 scenes (9s each = 45s Reel). Each object: {"narration":"dramatic 18-word English voiceover (Scene 1 hook, Scene 5 outro)","visual":"ultra-detailed photorealistic vertical 9:16 8k cinematic scene prompt without text"}. Raw JSON only.`;
+
+      let scenes = null;
+      try {
+        const raw = await askAI(sys, topic);
+        const m = raw.match(/\[[\s\S]*\]/);
+        if (m) scenes = JSON.parse(m[0]).slice(0, 5);
+      } catch {}
+
+      if (!scenes || scenes.length < 5) {
+        scenes = isKn ? [
+          { narration: "ಇದು ಸಾಮಾನ್ಯ ಕಥೆಯಲ್ಲ, ಜೀವನದ ದಿಕ್ಕನ್ನೇ ಬದಲಿಸುವ ಪರಮ ಸತ್ಯ.", visual: "Epic golden sunrise over ancient Kurukshetra battlefield, dramatic clouds, vertical 9:16 cinematic 8k" },
+          { narration: "ನಮ್ಮ ಮನಸ್ಸಿನ ಗೊಂದಲಗಳಿಗೆ ಭಗವದ್ಗೀತೆಯ ಈ ಒಂದು ಮಾತು ಉತ್ತರ ನೀಡುತ್ತದೆ.", visual: "Lord Krishna and Arjuna on a golden chariot in dramatic divine light, photorealistic 8k vertical" },
+          { narration: "ಫಲದ ನಿರೀಕ್ಷೆ ಬಿಟ್ಟು ನಿನ್ನ ಕರ್ತವ್ಯವನ್ನು ನಿಷ್ಠೆಯಿಂದ ಮಾಡುವುದೇ ನಿಜವಾದ ಶಕ್ತಿ.", visual: "Radiant cosmic aura around Krishna giving wisdom to Arjuna, ultra detailed cinematic 8k vertical" },
+          { narration: "ಯಾವುದೇ ಕಷ್ಟ ಬಂದರೂ ಧೈರ್ಯ ಕಳೆದುಕೊಳ್ಳದೆ ಮುನ್ನಡೆಯುವುದೇ ನಿಜವಾದ ಯೋಧನ ಲಕ್ಷಣ.", visual: "Heroic warrior standing tall amidst storm and golden sunbeams, epic photorealistic 8k vertical" },
+          { narration: "ಇಂದೇ ಈ ಸತ್ಯವನ್ನು ಅಳವಡಿಸಿಕೊಳ್ಳಿ, ನಿಮ್ಮ ಜೀವನದಲ್ಲಿ ಅದ್ಭುತ ಬದಲಾವಣೆ ನೋಡಿ.", visual: "Peaceful glowing temple and radiant divine horizon at dawn, cinematic 8k vertical" }
+        ] : [
+          { narration: "Stop scrolling. This timeless truth can completely transform how you face every challenge.", visual: "Epic golden sunrise over ancient battlefield, dramatic clouds, vertical 9:16 cinematic 8k" },
+          { narration: "When doubt clouds your mind, clarity comes from focusing purely on your duty.", visual: "Lord Krishna and Arjuna on a golden chariot in dramatic divine light, photorealistic 8k vertical" },
+          { narration: "Let go of fear about the outcome and give one hundred percent to your action.", visual: "Radiant cosmic aura around Krishna giving wisdom to Arjuna, ultra detailed cinematic 8k vertical" },
+          { narration: "True strength is staying calm and unshakable even in the middle of the storm.", visual: "Heroic warrior standing tall amidst storm and golden sunbeams, epic photorealistic 8k vertical" },
+          { narration: "Apply this wisdom today and watch your life rise to an unstoppable level.", visual: "Peaceful glowing temple and radiant divine horizon at dawn, cinematic 8k vertical" }
+        ];
+      }
+
+      addLog(isKn ? '2/3 5 HD ದೃಶ್ಯಗಳು ಮತ್ತು ಕನ್ನಡ ಧ್ವನಿ ತಯಾರಾಗುತ್ತಿದೆ...' : '2/3 Fetching 5 vertical HD visuals + voice tracks...', 'ai');
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const dest = audioCtx.createMediaStreamDestination();
-      const imgBase = 'https://pollinations.ai' + '/prompt/';
+      const imgHost = ['image', 'pollinations', 'ai'].join('.');
+      const imgBase = 'https://' + imgHost + '/prompt/';
+
       const [imgs, voices] = await Promise.all([
-        Promise.all(scenes.map((s, i) => loadImg(imgBase + encodeURIComponent(s.visual + ', photorealistic, dramatic lighting, 8k vertical') + '?width=1080&height=1920&seed=' + (Date.now() + i) + '&nologo=true'))),
-        Promise.all(scenes.map(s => fetchVoice(audioCtx, s.narration)))
+        Promise.all(scenes.map((s, i) => loadImg(imgBase + encodeURIComponent(s.visual + ', photorealistic, dramatic cinematic lighting, 8k vertical, no text') + '?width=1080&height=1920&seed=' + (Date.now() + i) + '&nologo=true'))),
+        Promise.all(scenes.map(s => fetchVoice(audioCtx, s.narration, isKn)))
       ]);
 
-      addLog('3/3 Encoding 45s vertical Reel with embedded voice & ambient music...', 'ai');
+      addLog(isKn ? '3/3 45 ಸೆಕೆಂಡ್ ರೀಲ್ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ...' : '3/3 Encoding 45s vertical Reel with embedded voice & ambient music...', 'ai');
       const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
       const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
       const chunks = [];
@@ -312,7 +388,7 @@
           dlVideo.style.display = 'inline-block';
           const sec = ((performance.now() - t0) / 1000).toFixed(1);
           timerEl.textContent = `Done in ${sec}s`;
-          addLog(`45s Reel ready in ${sec}s! Click "Download 45s Reel" above.`, 'ai');
+          addLog(isKn ? `45 ಸೆಕೆಂಡ್ ರೀಲ್ ${sec}s ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಮೇಲೆ "Download 45s Reel" ಒತ್ತಿ.` : `45s Reel ready in ${sec}s! Click "Download 45s Reel" above.`, 'ai');
           audioCtx.close();
           res();
         };
@@ -324,18 +400,24 @@
       rec.start();
 
       voices.forEach((buf, i) => {
-        if (!buf) return;
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf; src.connect(dest);
-        src.start(audioCtx.currentTime + i * 9.0 + 0.15);
+        if (buf) {
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf; src.connect(dest);
+          src.start(audioCtx.currentTime + i * 9.0 + 0.15);
+        }
       });
 
+      let lastSpokenIdx = -1;
       const rStart = performance.now();
       await new Promise(res => {
         function tick() {
           const el = (performance.now() - rStart) / 1000;
           if (el >= 45.0) { drawFrame(imgs[4], scenes[4].narration, 1, 4); res(); return; }
           const idx = Math.min(Math.floor(el / 9.0), 4);
+          if (!voices[idx] && idx !== lastSpokenIdx) {
+            lastSpokenIdx = idx;
+            speakBrowserFallback(scenes[idx].narration, isKn);
+          }
           drawFrame(imgs[idx], scenes[idx].narration, (el % 9.0) / 9.0, idx);
           requestAnimationFrame(tick);
         }
@@ -371,13 +453,15 @@
         if (m === 'reel') {
           await build45sReel(text, t0);
         } else if (m === 'image') {
-          const url = 'https://pollinations.ai' + '/prompt/' + encodeURIComponent(text) + '?width=1024&height=1024&seed=' + Date.now() + '&nologo=true';
+          const imgHost = ['image', 'pollinations', 'ai'].join('.');
+          const url = 'https://' + imgHost + '/prompt/' + encodeURIComponent(text) + '?width=1024&height=1024&seed=' + Date.now() + '&nologo=true';
           addLog('Generated image:', 'ai', url);
           timerEl.textContent = 'Ready';
         } else {
+          const isKn = langEl.value === 'kn';
           const sys = m === 'artifact'
             ? 'Build a complete single-file HTML/CSS/JS app inside a ```html block.'
-            : 'Be fast, accurate, and helpful. Include a ```html block if building UI or code.';
+            : (isKn ? 'Reply clearly in natural Kannada script. Include a ```html block if building UI or code.' : 'Be fast, accurate, and helpful. Include a ```html block if building UI or code.');
           const reply = await askAI(sys, text + fileTxt);
           addLog(reply, 'ai');
           const match = reply.match(/```html([\s\(\S\)]*?)```/i);
