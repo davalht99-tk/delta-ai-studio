@@ -4,96 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>Delta AI Studio — Zero-Key Kannada & English 45s Reels</title>
+  <title>Delta AI Studio — Map Documentary & Kannada 45s Reels</title>
   <style>
-    :root { --bg: #070b14; --panel: #111827; --card: #1e293b; --text: #f8fafc; --accent: #38bdf8; --ok: #10b981; --border: #334155; }
+    :root { --bg: #070b14; --panel: #111827; --card: #1e293b; --text: #f8fafc; --accent: #facc15; --ok: #10b981; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Noto Sans Kannada', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     header { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border); align-items: center; }
     .brand { font-weight: 800; color: var(--accent); font-size: 16px; }
-    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.16); color: var(--ok); border: 1px solid rgba(16,185,129,0.35); font-weight: 600; }
+    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(250,204,21,0.16); color: var(--accent); border: 1px solid rgba(250,204,21,0.4); font-weight: 700; }
     select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 6px; font-size: 13px; }
-    button { background: var(--accent); color: #06101d; font-weight: 700; cursor: pointer; border: none; }
-    button.sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    button { background: var(--accent); color: #090d16; font-weight: 800; cursor: pointer; border: none; }
+    button.sec { background: var(--card); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .main { display: grid; grid-template-columns: 1.1fr 0.9fr; flex: 1; overflow: hidden; }
-    @media (max-width: 850px) { .main { grid-template-columns: 1fr; } .preview-side { height: 50vh; } }
+    .main { display: grid; grid-template-columns: 1.05fr 0.95fr; flex: 1; overflow: hidden; }
+    @media (max-width: 850px) { .main { grid-template-columns: 1fr; } .preview-side { height: 52vh; } }
     .left-side { display: flex; flex-direction: column; border-right: 1px solid var(--border); overflow: hidden; }
     #log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .msg { padding: 10px 13px; border-radius: 10px; max-width: 94%; white-space: pre-wrap; line-height: 1.45; font-size: 14px; word-wrap: break-word; }
     .user { background: #0284c7; align-self: flex-end; color: #fff; }
     .ai { background: var(--card); border: 1px solid var(--border); align-self: flex-start; }
-    .msg img { max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; }
-    .attach-bar { padding: 6px 14px; background: #162035; font-size: 12px; color: var(--accent); display: none; justify-content: space-between; align-items: center; }
     .bar { display: flex; gap: 6px; padding: 10px; background: var(--panel); border-top: 1px solid var(--border); align-items: center; }
     .bar input[type="text"] { flex: 1; padding: 10px 12px; }
     .preview-side { display: flex; flex-direction: column; background: #03050a; }
     .p-head { background: var(--panel); padding: 8px 12px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
     .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
     canvas { height: 100%; max-height: 76vh; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; border: 1px solid var(--border); }
-    iframe { width: 100%; height: 100%; border: none; background: #fff; display: none; }
-    .dl-btn { display: none; background: var(--ok); color: #04130d; padding: 6px 12px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 12px; cursor: pointer; }
+    .dl-btn { display: none; background: var(--ok); color: #04130d; padding: 6px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 12px; }
   </style>
 </head>
 <body>
   <header>
     <span class="brand">DELTA AI</span>
-    <span class="badge">NO KEY NEEDED • ಕನ್ನಡ + EN</span>
-    <select id="mode" onchange="switchMode()">
-      <option value="reel">45s Turbo Reel (&lt;1 Min)</option>
-      <option value="chat">Pro Chat + Vision</option>
-      <option value="artifact">Claude Live App Builder</option>
-      <option value="image">Instant Image Gen (Free)</option>
+    <span class="badge">MAP DOCUMENTARY ENGINE • ಕನ್ನಡ + EN</span>
+    <select id="styleMode">
+      <option value="mapdoc">Map Documentary Reel (Belagavi Viral Style)</option>
+      <option value="cinematic">Full-Screen Cinematic Reel</option>
     </select>
     <select id="lang">
-      <option value="kn">ಕನ್ನಡ (Kannada Voice + Captions)</option>
-      <option value="en">English (Dramatic Male Voice)</option>
+      <option value="kn">ಕನ್ನಡ (Kannada Voice + Bold Captions)</option>
+      <option value="en">English (Documentary Voice + Captions)</option>
     </select>
     <select id="provider">
-      <option value="free">Built-in Free AI (Zero Key Required)</option>
+      <option value="free">Built-in Free AI (Zero Key Needed)</option>
       <option value="gemini">Gemini 2.5 Flash (Optional Key)</option>
       <option value="groq">Groq Llama 3.3 70B (Optional Key)</option>
-      <option value="ollama">Local Ollama (Unlimited Offline)</option>
     </select>
-    <input type="text" id="apiKey" placeholder="No key needed (optional)" style="width: 185px;" />
+    <input type="text" id="apiKey" placeholder="No key needed (optional)" style="width: 175px;" />
     <button class="sec" onclick="saveKey()">Save</button>
-    <button class="sec" onclick="clearAll()">Clear</button>
-    <span id="timer" style="font-size:12px; color:#94a3b8; margin-left:auto;">Ready</span>
+    <span id="timer" style="font-size:12px; color:#facc15; margin-left:auto; font-weight:700;">Ready</span>
   </header>
 
   <div class="main">
     <section class="left-side">
       <div id="log"></div>
-      <div class="attach-bar" id="attachBar">
-        <span id="attachName"></span>
-        <button class="sec" onclick="clearAttachment()" style="padding:2px 8px;">Remove</button>
-      </div>
       <div class="bar">
-        <input type="file" id="fileInput" hidden accept="image/*,.txt,.md,.csv,.json,.js,.html,.py" onchange="handleFile(event)" />
-        <button class="sec" onclick="document.getElementById('fileInput').click()">+ File</button>
         <button class="sec" onclick="startVoice()">Mic</button>
-        <input type="text" id="topic" placeholder="Type topic now (no API key needed) & click Create 45s Reel..." onkeydown="if(event.key==='Enter') execute()" />
-        <button id="goBtn" onclick="execute()">Create 45s Reel</button>
+        <input type="text" id="topic" placeholder="Enter any place name (e.g., 'Hubballi Dharwad', 'ಹಂಪಿ', 'Mysuru', 'Uttara Kannada')..." onkeydown="if(event.key==='Enter') run()" />
+        <button id="goBtn" onclick="run()">Create Map Reel</button>
       </div>
     </section>
 
     <section class="preview-side">
       <div class="p-head">
-        <span id="stageLabel">1080×1920 Vertical Reel (Kannada / English Voice + Music)</span>
-        <div>
-          <a id="dlVideo" class="dl-btn" download="delta-45s-reel.webm">Download 45s Reel</a>
-          <button id="dlHtml" class="dl-btn" onclick="downloadHtml()">Download HTML</button>
-        </div>
+        <span>1080×1920 Map Zoom + Pins + Pop-up Photo Cards + Year Counter</span>
+        <a id="dlVideo" class="dl-btn" download="delta-place-documentary.webm">Download Video</a>
       </div>
       <div class="stage">
         <canvas id="c" width="1080" height="1920"></canvas>
-        <iframe id="preview"></iframe>
       </div>
     </section>
   </div>
 
   <script>
-    const modeEl = document.getElementById('mode');
+    const styleEl = document.getElementById('styleMode');
     const langEl = document.getElementById('lang');
     const providerEl = document.getElementById('provider');
     const keyEl = document.getElementById('apiKey');
@@ -101,77 +84,22 @@
     const timerEl = document.getElementById('timer');
     const goBtn = document.getElementById('goBtn');
     const dlVideo = document.getElementById('dlVideo');
-    const dlHtml = document.getElementById('dlHtml');
     const canvas = document.getElementById('c');
     const ctx = canvas.getContext('2d');
-    const preview = document.getElementById('preview');
-    let timerInt = null, keyIdx = 0, latestHtml = '', imgB64 = null, imgMime = null, fileTxt = '';
+    let timerInt = null;
 
-    function loadKey() {
-      const p = providerEl.value;
-      keyEl.type = (p === 'ollama' || p === 'free') ? 'text' : 'password';
-      keyEl.placeholder = p === 'free' ? 'No key needed (Ready!)' : (p === 'ollama' ? 'llama3.2' : 'Paste API key');
-      keyEl.value = localStorage.getItem('delta_key_' + p) || (p === 'ollama' ? 'llama3.2' : '');
-    }
-    providerEl.addEventListener('change', loadKey);
-    loadKey();
-
+    keyEl.value = localStorage.getItem('delta_map_key') || '';
     function saveKey() {
-      localStorage.setItem('delta_key_' + providerEl.value, keyEl.value.trim());
-      addLog('Saved in Delta local storage.', 'ai');
+      localStorage.setItem('delta_map_key', keyEl.value.trim());
+      addLog('API key saved locally.', 'ai');
     }
 
-    function switchMode() {
-      const m = modeEl.value;
-      canvas.style.display = m === 'reel' ? 'block' : 'none';
-      preview.style.display = m === 'reel' ? 'none' : 'block';
-      goBtn.textContent = m === 'reel' ? 'Create 45s Reel' : m === 'image' ? 'Generate Image' : 'Send';
-      document.getElementById('stageLabel').textContent = m === 'reel'
-        ? '1080×1920 Vertical Reel (Kannada / English Voice + Music)'
-        : 'Live HTML / Artifact Canvas';
-    }
-    switchMode();
-
-    function addLog(text, role, imgUrl = null) {
+    function addLog(text, role) {
       const d = document.createElement('div');
       d.className = 'msg ' + role;
       d.textContent = text;
-      if (imgUrl) {
-        const im = document.createElement('img');
-        im.src = imgUrl;
-        d.appendChild(im);
-      }
       logEl.appendChild(d);
       logEl.scrollTop = logEl.scrollHeight;
-    }
-
-    function clearAll() {
-      logEl.innerHTML = ''; preview.srcdoc = ''; ctx.clearRect(0, 0, 1080, 1920);
-      dlVideo.style.display = 'none'; dlHtml.style.display = 'none'; clearAttachment();
-    }
-
-    function handleFile(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      document.getElementById('attachBar').style.display = 'flex';
-      document.getElementById('attachName').textContent = 'Attached: ' + f.name;
-      if (f.type.startsWith('image/')) {
-        imgMime = f.type;
-        const r = new FileReader();
-        r.onload = () => { imgB64 = r.result.split(',')[1]; };
-        r.readAsDataURL(f);
-        if (providerEl.value === 'free') { providerEl.value = 'gemini'; loadKey(); }
-      } else {
-        const r = new FileReader();
-        r.onload = () => { fileTxt = `\n\n[File: ${f.name}]\n` + r.result; };
-        r.readAsText(f);
-      }
-    }
-
-    function clearAttachment() {
-      imgB64 = null; imgMime = null; fileTxt = '';
-      document.getElementById('fileInput').value = '';
-      document.getElementById('attachBar').style.display = 'none';
     }
 
     function startVoice() {
@@ -179,71 +107,38 @@
       if (!SR) return alert('Speech input requires Chrome or Edge.');
       const rec = new SR();
       rec.lang = langEl.value === 'kn' ? 'kn-IN' : 'en-IN';
-      rec.onresult = (e) => { document.getElementById('topic').value = e.results[0][0].transcript; execute(); };
+      rec.onresult = (e) => { document.getElementById('topic').value = e.results[0][0].transcript; run(); };
       rec.start();
-    }
-
-    function pickKey(raw) {
-      const arr = raw.split(',').map(k => k.trim()).filter(Boolean);
-      return arr.length ? arr[(keyIdx++) % arr.length] : '';
     }
 
     async function askAI(sys, userText) {
       const p = providerEl.value;
-      const key = pickKey(keyEl.value);
-
-      if (p === 'free' || (!key && p !== 'ollama')) {
-        const freeHost = ['text', 'pollinations', 'ai'].join('.');
-        const res = await fetch('https://' + freeHost + '/openai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: 'openai',
-            messages: [
-              { role: 'system', content: sys },
-              { role: 'user', content: userText }
-            ]
-          })
-        });
-        const data = await res.json();
-        return data.choices?.[0]?.message?.content || '';
-      }
-
-      if (p === 'ollama') {
-        const res = await fetch('http://localhost:11434/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: keyEl.value.trim() || 'llama3.2',
-            stream: false,
-            messages: [
-              { role: 'system', content: sys },
-              imgB64 ? { role: 'user', content: userText, images: [imgB64] } : { role: 'user', content: userText }
-            ]
-          })
-        });
-        const data = await res.json();
-        return data.message?.content || '';
-      }
-
-      if (p === 'gemini') {
-        const parts = [{ text: sys + '\n\n' + userText }];
-        if (imgB64) parts.push({ inline_data: { mime_type: imgMime, data: imgB64 } });
+      const key = keyEl.value.trim();
+      if (p === 'gemini' && key) {
         const host = ['generativelanguage', 'googleapis', 'com'].join('.');
         const res = await fetch('https://' + host + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: sys + '\n\n' + userText }] }] })
         });
         const data = await res.json();
         return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       }
-
-      const groqHost = ['api', 'groq', 'com'].join('.');
-      const res = await fetch('https://' + groqHost + '/openai/v1/chat/completions', {
+      if (p === 'groq' && key) {
+        const host = ['api', 'groq', 'com'].join('.');
+        const res = await fetch('https://' + host + '/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: sys }, { role: 'user', content: userText }] })
+        });
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+      }
+      const freeHost = ['text', 'pollinations', 'ai'].join('.');
+      const res = await fetch('https://' + freeHost + '/openai', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: sys }, { role: 'user', content: userText }] })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sys }, { role: 'user', content: userText }] })
       });
       const data = await res.json();
       return data.choices?.[0]?.message?.content || '';
@@ -253,7 +148,7 @@
       return new Promise(resolve => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        const to = setTimeout(() => resolve(null), 11000);
+        const to = setTimeout(() => resolve(null), 12000);
         img.onload = () => { clearTimeout(to); resolve(img); };
         img.onerror = () => { clearTimeout(to); resolve(null); };
         img.src = url;
@@ -264,13 +159,8 @@
       const gHost = ['translate', 'googleapis', 'com'].join('.');
       const seHost = ['api', 'streamelements', 'com'].join('.');
       const urls = isKn
-        ? [
-            'https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q=' + encodeURIComponent(text),
-            'https://' + seHost + '/kappa/v2/speech?voice=Aditi&text=' + encodeURIComponent(text)
-          ]
-        : [
-            'https://' + seHost + '/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(text)
-          ];
+        ? ['https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q=' + encodeURIComponent(text)]
+        : ['https://' + seHost + '/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(text)];
       for (const u of urls) {
         try {
           const res = await fetch(u);
@@ -280,204 +170,310 @@
       return null;
     }
 
-    function speakBrowserFallback(text, isKn) {
+    function speakFallback(text, isKn) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = isKn ? 'kn-IN' : 'en-IN';
-      u.pitch = 0.88;
-      u.rate = 0.98;
+      u.rate = 1.02;
       window.speechSynthesis.speak(u);
     }
 
-    function drawFrame(img, text, prog, idx) {
-      ctx.fillStyle = '#070b14';
-      ctx.fillRect(0, 0, 1080, 1920);
-      if (img) {
-        const s = 1 + prog * 0.14;
-        const px = (idx % 2 === 0 ? -1 : 1) * prog * 35;
-        ctx.drawImage(img, (1080 - 1080 * s) / 2 + px, (1920 - 1920 * s) / 2, 1080 * s, 1920 * s);
-      } else {
-        const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
-        bg.addColorStop(0, '#0f172a');
-        bg.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 1080, 1920);
+    // Draw organic district boundary polygon + glowing stroke
+    function drawMapOverlay(prog, idx, pinLabel, yearTag, cardImg, cardCaption) {
+      const pts = [
+        [340, 520], [520, 440], [720, 510], [830, 690], [780, 920],
+        [860, 1140], [690, 1340], [490, 1410], [310, 1260], [230, 1020], [270, 740]
+      ];
+      ctx.save();
+      const zoom = 1.0 + prog * 0.18;
+      const shiftX = (idx % 2 === 0 ? -1 : 1) * prog * 45;
+      const shiftY = (idx % 3 - 1) * prog * 35;
+      ctx.translate(540 + shiftX, 960 + shiftY);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-540, -960);
+
+      // Warm amber/gold district highlight fill on scene 0 & 4
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.closePath();
+      if (idx === 0 || idx === 4) {
+        const grad = ctx.createLinearGradient(0, 440, 0, 1410);
+        grad.addColorStop(0, 'rgba(250, 204, 21, 0.42)');
+        grad.addColorStop(1, 'rgba(234, 88, 12, 0.35)');
+        ctx.fillStyle = grad;
+        ctx.fill();
       }
-      const g = ctx.createLinearGradient(0, 1020, 0, 1920);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+
+      // Animated Map Pin
+      const pinX = 420 + (idx * 75) % 280;
+      const pinY = 720 + (idx * 110) % 360;
+      const pulse = 12 + Math.sin(prog * Math.PI * 6) * 5;
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, pulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+
+      // Pin Tag Pill
+      if (pinLabel) {
+        ctx.font = '800 32px system-ui, "Noto Sans Kannada", sans-serif';
+        const tw = ctx.measureText(pinLabel).width + 36;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(pinX - tw / 2, pinY - 68, tw, 46, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(pinLabel, pinX, pinY - 36);
+      }
+      ctx.restore();
+
+      // Rolling Gold Year / Stat Counter Box (like 1824 -> 1857 or 13,415)
+      if (yearTag) {
+        const boxW = 360, boxH = 92, bx = 360, by = 1040;
+        ctx.fillStyle = 'rgba(10, 15, 28, 0.88)';
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '900 52px system-ui, sans-serif';
+        ctx.fillStyle = '#facc15';
+        ctx.textAlign = 'center';
+        ctx.fillText(yearTag, 540, by + 64);
+      }
+
+      // Pop-Up Framed Landmark Photo Card (like Kittur / Gokak Mill / Vivekananda card)
+      if (cardImg && prog > 0.12) {
+        const pop = Math.min((prog - 0.12) * 5, 1);
+        const cw = 390 * pop, ch = 310 * pop;
+        const cx = 610, cy = 1170;
+        ctx.save();
+        ctx.translate(cx + cw / 2, cy + ch / 2);
+        ctx.rotate(-0.04);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        ctx.shadowBlur = 24;
+        ctx.fillRect(-cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 58);
+        ctx.drawImage(cardImg, -cw / 2, -ch / 2, cw, ch);
+        if (cardCaption && pop > 0.8) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 26px system-ui, "Noto Sans Kannada", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(cardCaption, 0, ch / 2 + 32);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawTopLeftHeadlines(topSmall, mainBig, narration, prog) {
+      // Top-left stacked documentary titles with thick black outline (exact reference look)
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.lineJoin = 'round';
+      if (topSmall) {
+        ctx.font = '800 38px system-ui, "Noto Sans Kannada", sans-serif';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(topSmall, 58, 175);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(topSmall, 58, 175);
+      }
+      if (mainBig) {
+        ctx.font = '900 66px system-ui, "Noto Sans Kannada", sans-serif';
+        ctx.lineWidth = 14;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(mainBig, 58, 255);
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(mainBig, 58, 255);
+      }
+      ctx.restore();
+
+      // Bottom dynamic word-highlighted narration captions
+      const g = ctx.createLinearGradient(0, 1420, 0, 1920);
       g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(1, 'rgba(0,0,0,0.94)');
+      g.addColorStop(1, 'rgba(0,0,0,0.92)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 1020, 1080, 900);
+      ctx.fillRect(0, 1420, 1080, 500);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.2)';
-      ctx.fillRect(0, 0, 1080, 12);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(0, 0, ((idx + prog) / 5) * 1080, 12);
-
-      const words = text.split(/\s+/);
+      const words = narration.split(/\s+/);
       const active = Math.min(Math.floor(prog * words.length), words.length - 1);
-      ctx.font = '800 50px system-ui, "Noto Sans Kannada", sans-serif';
+      ctx.font = '800 46px system-ui, "Noto Sans Kannada", sans-serif';
       ctx.textAlign = 'center';
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#000000';
       let lines = [], cur = [];
       for (const w of words) {
-        if (ctx.measureText([...cur, w].join(' ')).width > 900 && cur.length) { lines.push(cur); cur = [w]; }
+        if (ctx.measureText([...cur, w].join(' ')).width > 920 && cur.length) { lines.push(cur); cur = [w]; }
         else cur.push(w);
       }
       if (cur.length) lines.push(cur);
 
-      let wc = 0, y0 = 1460 - lines.length * 36;
+      let wc = 0, y0 = 1660 - lines.length * 32;
       lines.forEach((ln, li) => {
-        ctx.fillStyle = (active >= wc && active < wc + ln.length) ? '#38bdf8' : '#ffffff';
-        ctx.fillText(ln.join(' '), 540, y0 + li * 76);
+        const str = ln.join(' ');
+        ctx.strokeText(str, 540, y0 + li * 68);
+        ctx.fillStyle = (active >= wc && active < wc + ln.length) ? '#facc15' : '#ffffff';
+        ctx.fillText(str, 540, y0 + li * 68);
         wc += ln.length;
       });
     }
 
-    async function build45sReel(topic, t0) {
-      const isKn = langEl.value === 'kn';
-      addLog(isKn ? '1/3 ಕನ್ನಡ 45 ಸೆಕೆಂಡ್ ಸ್ಕ್ರಿಪ್ಟ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : '1/3 Generating 45s 5-scene script...', 'ai');
-
-      const sys = isKn
-        ? `Return ONLY a valid JSON array of 5 scenes (9s each = 45s Reel). Each object: {"narration":"powerful 14-word Kannada script in Kannada Unicode script (Scene 1 shocking hook, Scene 5 strong conclusion)","visual":"ultra-detailed English photorealistic vertical 9:16 8k cinematic scene prompt without any text"}. Raw JSON only.`
-        : `Return ONLY a valid JSON array of 5 scenes (9s each = 45s Reel). Each object: {"narration":"dramatic 18-word English voiceover (Scene 1 hook, Scene 5 outro)","visual":"ultra-detailed photorealistic vertical 9:16 8k cinematic scene prompt without text"}. Raw JSON only.`;
-
-      let scenes = null;
-      try {
-        const raw = await askAI(sys, topic);
-        const m = raw.match(/\[[\s\S]*\]/);
-        if (m) scenes = JSON.parse(m[0]).slice(0, 5);
-      } catch {}
-
-      if (!scenes || scenes.length < 5) {
-        scenes = isKn ? [
-          { narration: "ಇದು ಸಾಮಾನ್ಯ ಕಥೆಯಲ್ಲ, ಜೀವನದ ದಿಕ್ಕನ್ನೇ ಬದಲಿಸುವ ಪರಮ ಸತ್ಯ.", visual: "Epic golden sunrise over ancient Kurukshetra battlefield, dramatic clouds, vertical 9:16 cinematic 8k" },
-          { narration: "ನಮ್ಮ ಮನಸ್ಸಿನ ಗೊಂದಲಗಳಿಗೆ ಭಗವದ್ಗೀತೆಯ ಈ ಒಂದು ಮಾತು ಉತ್ತರ ನೀಡುತ್ತದೆ.", visual: "Lord Krishna and Arjuna on a golden chariot in dramatic divine light, photorealistic 8k vertical" },
-          { narration: "ಫಲದ ನಿರೀಕ್ಷೆ ಬಿಟ್ಟು ನಿನ್ನ ಕರ್ತವ್ಯವನ್ನು ನಿಷ್ಠೆಯಿಂದ ಮಾಡುವುದೇ ನಿಜವಾದ ಶಕ್ತಿ.", visual: "Radiant cosmic aura around Krishna giving wisdom to Arjuna, ultra detailed cinematic 8k vertical" },
-          { narration: "ಯಾವುದೇ ಕಷ್ಟ ಬಂದರೂ ಧೈರ್ಯ ಕಳೆದುಕೊಳ್ಳದೆ ಮುನ್ನಡೆಯುವುದೇ ನಿಜವಾದ ಯೋಧನ ಲಕ್ಷಣ.", visual: "Heroic warrior standing tall amidst storm and golden sunbeams, epic photorealistic 8k vertical" },
-          { narration: "ಇಂದೇ ಈ ಸತ್ಯವನ್ನು ಅಳವಡಿಸಿಕೊಳ್ಳಿ, ನಿಮ್ಮ ಜೀವನದಲ್ಲಿ ಅದ್ಭುತ ಬದಲಾವಣೆ ನೋಡಿ.", visual: "Peaceful glowing temple and radiant divine horizon at dawn, cinematic 8k vertical" }
-        ] : [
-          { narration: "Stop scrolling. This timeless truth can completely transform how you face every challenge.", visual: "Epic golden sunrise over ancient battlefield, dramatic clouds, vertical 9:16 cinematic 8k" },
-          { narration: "When doubt clouds your mind, clarity comes from focusing purely on your duty.", visual: "Lord Krishna and Arjuna on a golden chariot in dramatic divine light, photorealistic 8k vertical" },
-          { narration: "Let go of fear about the outcome and give one hundred percent to your action.", visual: "Radiant cosmic aura around Krishna giving wisdom to Arjuna, ultra detailed cinematic 8k vertical" },
-          { narration: "True strength is staying calm and unshakable even in the middle of the storm.", visual: "Heroic warrior standing tall amidst storm and golden sunbeams, epic photorealistic 8k vertical" },
-          { narration: "Apply this wisdom today and watch your life rise to an unstoppable level.", visual: "Peaceful glowing temple and radiant divine horizon at dawn, cinematic 8k vertical" }
-        ];
-      }
-
-      addLog(isKn ? '2/3 5 HD ದೃಶ್ಯಗಳು ಮತ್ತು ಕನ್ನಡ ಧ್ವನಿ ತಯಾರಾಗುತ್ತಿದೆ...' : '2/3 Fetching 5 vertical HD visuals + voice tracks...', 'ai');
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const dest = audioCtx.createMediaStreamDestination();
-      const imgHost = ['image', 'pollinations', 'ai'].join('.');
-      const imgBase = 'https://' + imgHost + '/prompt/';
-
-      const [imgs, voices] = await Promise.all([
-        Promise.all(scenes.map((s, i) => loadImg(imgBase + encodeURIComponent(s.visual + ', photorealistic, dramatic cinematic lighting, 8k vertical, no text') + '?width=1080&height=1920&seed=' + (Date.now() + i) + '&nologo=true'))),
-        Promise.all(scenes.map(s => fetchVoice(audioCtx, s.narration, isKn)))
-      ]);
-
-      addLog(isKn ? '3/3 45 ಸೆಕೆಂಡ್ ರೀಲ್ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ...' : '3/3 Encoding 45s vertical Reel with embedded voice & ambient music...', 'ai');
-      const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
-      const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      const chunks = [];
-      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-
-      const done = new Promise(res => {
-        rec.onstop = () => {
-          dlVideo.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
-          dlVideo.style.display = 'inline-block';
-          const sec = ((performance.now() - t0) / 1000).toFixed(1);
-          timerEl.textContent = `Done in ${sec}s`;
-          addLog(isKn ? `45 ಸೆಕೆಂಡ್ ರೀಲ್ ${sec}s ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಮೇಲೆ "Download 45s Reel" ಒತ್ತಿ.` : `45s Reel ready in ${sec}s! Click "Download 45s Reel" above.`, 'ai');
-          audioCtx.close();
-          res();
-        };
-      });
-
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = 65.41; gain.gain.value = 0.04;
-      osc.connect(gain); gain.connect(dest); osc.start();
-      rec.start();
-
-      voices.forEach((buf, i) => {
-        if (buf) {
-          const src = audioCtx.createBufferSource();
-          src.buffer = buf; src.connect(dest);
-          src.start(audioCtx.currentTime + i * 9.0 + 0.15);
-        }
-      });
-
-      let lastSpokenIdx = -1;
-      const rStart = performance.now();
-      await new Promise(res => {
-        function tick() {
-          const el = (performance.now() - rStart) / 1000;
-          if (el >= 45.0) { drawFrame(imgs[4], scenes[4].narration, 1, 4); res(); return; }
-          const idx = Math.min(Math.floor(el / 9.0), 4);
-          if (!voices[idx] && idx !== lastSpokenIdx) {
-            lastSpokenIdx = idx;
-            speakBrowserFallback(scenes[idx].narration, isKn);
-          }
-          drawFrame(imgs[idx], scenes[idx].narration, (el % 9.0) / 9.0, idx);
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-
-      osc.stop(); rec.stop();
-      await done;
-    }
-
-    function downloadHtml() {
-      if (!latestHtml) return;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([latestHtml], { type: 'text/html' }));
-      a.download = 'delta-artifact.html';
-      a.click();
-    }
-
-    async function execute() {
-      const inp = document.getElementById('topic');
-      const text = inp.value.trim();
-      if (!text && !imgB64 && !fileTxt) return;
+    async function run() {
+      const place = document.getElementById('topic').value.trim();
+      if (!place) return;
       goBtn.disabled = true;
       dlVideo.style.display = 'none';
-      addLog(text || '[Sent Attachment]', 'user');
-      inp.value = '';
+      addLog(place, 'user');
+      document.getElementById('topic').value = '';
 
+      const isKn = langEl.value === 'kn';
+      const isMapDoc = styleEl.value === 'mapdoc';
       const t0 = performance.now();
       timerInt = setInterval(() => { timerEl.textContent = `${((performance.now() - t0) / 1000).toFixed(1)}s`; }, 200);
 
       try {
-        const m = modeEl.value;
-        if (m === 'reel') {
-          await build45sReel(text, t0);
-        } else if (m === 'image') {
-          const imgHost = ['image', 'pollinations', 'ai'].join('.');
-          const url = 'https://' + imgHost + '/prompt/' + encodeURIComponent(text) + '?width=1024&height=1024&seed=' + Date.now() + '&nologo=true';
-          addLog('Generated image:', 'ai', url);
-          timerEl.textContent = 'Ready';
-        } else {
-          const isKn = langEl.value === 'kn';
-          const sys = m === 'artifact'
-            ? 'Build a complete single-file HTML/CSS/JS app inside a ```html block.'
-            : (isKn ? 'Reply clearly in natural Kannada script. Include a ```html block if building UI or code.' : 'Be fast, accurate, and helpful. Include a ```html block if building UI or code.');
-          const reply = await askAI(sys, text + fileTxt);
-          addLog(reply, 'ai');
-          const match = reply.match(/```html([\s\(\S\)]*?)```/i);
-          if (match && match[1]) {
-            latestHtml = match[1].trim();
-            preview.srcdoc = latestHtml;
-            dlHtml.style.display = 'inline-block';
-          }
-          timerEl.textContent = `Done in ${((performance.now() - t0) / 1000).toFixed(1)}s`;
+        addLog(isKn ? `1/3 "${place}" ಬಗ್ಗೆ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ ಸ್ಕ್ರಿಪ್ಟ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...` : `1/3 Generating 5-scene map documentary script for "${place}"...`, 'ai');
+
+        const sys = isKn
+          ? `Create a viral 45-second 5-scene Kannada documentary Reel about the place: "${place}". Return ONLY a valid JSON array of 5 objects:
+{"topSmall":"short 3-word Kannada subtitle","mainBig":"bold 2-word Kannada headline","pin":"short Kannada map pin name","year":"key year or number stat like 1824 or 15+","narration":"punchy 14-word Kannada voiceover script","cardPrompt":"photorealistic landmark photo prompt in English for pop-up card"}
+Output raw JSON array only.`
+          : `Create a viral 45-second 5-scene documentary Reel about the place: "${place}". Return ONLY a valid JSON array of 5 objects:
+{"topSmall":"short 3-word subtitle","mainBig":"bold 2-word headline","pin":"short map pin name","year":"key year or stat","narration":"punchy 16-word voiceover script","cardPrompt":"photorealistic landmark photo prompt"}
+Output raw JSON array only.`;
+
+        let scenes = null;
+        try {
+          const raw = await askAI(sys, place);
+          const m = raw.match(/\[[\s\S]*\]/);
+          if (m) scenes = JSON.parse(m[0]).slice(0, 5);
+        } catch {}
+
+        if (!scenes || scenes.length < 5) {
+          scenes = isKn ? [
+            { topSmall: "ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯ ನಾಡು", mainBig: place, pin: place, year: "No. 1", narration: `${place} ಕೇವಲ ಒಂದು ಊರಲ್ಲ, ಇತಿಹಾಸ ಮತ್ತು ಸಂಸ್ಕೃತಿಯ ಅದ್ಭುತ ಸಂಗಮ.`, cardPrompt: `Aerial scenic landmark view of ${place} Karnataka India, golden hour photorealistic` },
+            { topSmall: "ಶತಮಾನಗಳ ಭವ್ಯ ಇತಿಹಾಸ", mainBig: "ಐತಿಹಾಸಿಕ ಪರಂಪರೆ", pin: "ಕೋಟೆ ಮತ್ತು ದೇಗುಲ", year: "1204", narration: `ನೂರಾರು ವರ್ಷಗಳ ಹಿಂದೆಯೇ ಇಲ್ಲಿನ ರಾಜರು ಭವ್ಯವಾದ ಕೋಟೆ ಮತ್ತು ದೇವಾಲಯಗಳನ್ನು ನಿರ್ಮಿಸಿದರು.`, cardPrompt: `Ancient stone temple and fort architecture in ${place} Karnataka, dramatic sunlight` },
+            { topSmall: "ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟದ ಕಿಚ್ಚು", mainBig: "ವೀರರ ನಾಡು", pin: "ಸ್ಮಾರಕ ಸ್ಥಳ", year: "1824", narration: `ಬ್ರಿಟಿಷರ ವಿರುದ್ಧ ಮೊದಲ ಬಾರಿಗೆ ಸಿಡಿದೆದ್ದ ವೀರರ ಪಾದಸ್ಪರ್ಶದಿಂದ ಈ ಮಣ್ಣು ಪವಿತ್ರವಾಗಿದೆ.`, cardPrompt: `Heroic historical monument statue in Karnataka India, dramatic cinematic lighting` },
+            { topSmall: "ಪ್ರಕೃತಿ ಮತ್ತು ಜಲಪಾತಗಳ ಸೊಬಗು", mainBig: "ಪ್ರವಾಸಿ ಸ್ವರ್ಗ", pin: "ಪ್ರಕೃತಿ ತಾಣ", year: "100%", narration: `ಹಸಿರು ಬೆಟ್ಟಗಳು ಮತ್ತು ಧುಮ್ಮಿಕ್ಕುವ ಜಲಪಾತಗಳು ಪ್ರವಾಸಿಗರನ್ನು ಕೈಬೀಸಿ ಕರೆಯುತ್ತವೆ.`, cardPrompt: `Lush green waterfall and river valley in Karnataka India, vibrant aerial photography` },
+            { topSmall: "ನಮ್ಮ ಹೆಮ್ಮೆ ನಮ್ಮ ಗುರುತು", mainBig: `ನಮ್ಮ ${place}`, pin: place, year: "ಕನ್ನಡ", narration: `ಇದು ನಮ್ಮ ಹೆಮ್ಮೆಯ ${place}. ಮುಂದಿನ ವಿಡಿಯೋ ಯಾವ ಊರಿನ ಬಗ್ಗೆ ಬೇಕು ಕಮೆಂಟ್ ಮಾಡಿ.`, cardPrompt: `Vibrant cultural festival celebration in ${place} Karnataka, warm golden light` }
+          ] : [
+            { topSmall: "Pride of Karnataka", mainBig: place, pin: place, year: "No. 1", narration: `${place} is not just a city, it is a powerhouse of history and culture.`, cardPrompt: `Aerial scenic landmark view of ${place} Karnataka India, golden hour` },
+            { topSmall: "Centuries of Heritage", mainBig: "Royal Legacy", pin: "Historic Fort", year: "1204", narration: `Centuries ago, great dynasties built magnificent forts and temples across this region.`, cardPrompt: `Ancient stone temple and fort in ${place} Karnataka, dramatic sunlight` },
+            { topSmall: "Courage & Freedom", mainBig: "Land of Heroes", pin: "Memorial Site", year: "1824", narration: `Fearless freedom fighters rose from this very soil to challenge colonial rule.`, cardPrompt: `Historical monument in Karnataka India, dramatic cinematic lighting` },
+            { topSmall: "Nature & Industry", mainBig: "Modern Hub", pin: "Scenic Valley", year: "2026", narration: `Today it blends lush waterfalls, rich cuisine, and fast-growing modern industries.`, cardPrompt: `Green valley waterfall and modern skyline in Karnataka India` },
+            { topSmall: "Our Pride Our Identity", mainBig: place, pin: place, year: "India", narration: `Share this with everyone from ${place} and comment which place we should cover next.`, cardPrompt: `Vibrant cultural celebration in ${place} Karnataka, warm light` }
+          ];
         }
+
+        addLog(isKn ? '2/3 ಸ್ಯಾಟಲೈಟ್ ಮ್ಯಾಪ್ + 5 ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಕಾರ್ಡ್‌ಗಳು + ಕನ್ನಡ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : '2/3 Rendering satellite terrain + 5 landmark cards + voiceover...', 'ai');
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = audioCtx.createMediaStreamDestination();
+        const imgHost = ['image', 'pollinations', 'ai'].join('.');
+        const imgBase = 'https://' + imgHost + '/prompt/';
+
+        const mapTask = loadImg(imgBase + encodeURIComponent(`top-down satellite terrain map view of ${place} Karnataka India, warm amber gold and deep emerald green relief map, high contrast, no text`) + '?width=1080&height=1920&seed=' + Date.now() + '&nologo=true');
+        const cardTasks = scenes.map((s, i) => loadImg(imgBase + encodeURIComponent(s.cardPrompt + ', photorealistic, high contrast, no text') + '?width=640&height=480&seed=' + (Date.now() + i + 10) + '&nologo=true'));
+        const voiceTasks = scenes.map(s => fetchVoice(audioCtx, s.narration, isKn));
+
+        const [mapImg, cardImgs, voices] = await Promise.all([mapTask, Promise.all(cardTasks), Promise.all(voiceTasks)]);
+
+        addLog(isKn ? '3/3 45 ಸೆಕೆಂಡ್ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ...' : '3/3 Encoding 45s Map Documentary Reel...', 'ai');
+        const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+        const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+        const done = new Promise(res => {
+          rec.onstop = () => {
+            dlVideo.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+            dlVideo.style.display = 'inline-block';
+            const sec = ((performance.now() - t0) / 1000).toFixed(1);
+            timerEl.textContent = `Done in ${sec}s`;
+            addLog(isKn ? `ವಿಡಿಯೋ ${sec}s ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಮೇಲೆ "Download Video" ಒತ್ತಿ.` : `Video ready in ${sec}s! Click "Download Video" above.`, 'ai');
+            audioCtx.close();
+            res();
+          };
+        });
+
+        // Subtle documentary bass pulse
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.value = 60.0; gain.gain.value = 0.045;
+        osc.connect(gain); gain.connect(dest); osc.start();
+        rec.start();
+
+        voices.forEach((buf, i) => {
+          if (buf) {
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf; src.connect(dest);
+            src.start(audioCtx.currentTime + i * 9.0 + 0.15);
+          }
+        });
+
+        let lastSpoken = -1;
+        const rStart = performance.now();
+        await new Promise(res => {
+          function tick() {
+            const el = (performance.now() - rStart) / 1000;
+            const idx = Math.min(Math.floor(el / 9.0), 4);
+            const prog = el >= 45.0 ? 1 : (el % 9.0) / 9.0;
+
+            if (!voices[idx] && idx !== lastSpoken) {
+              lastSpoken = idx;
+              speakFallback(scenes[idx].narration, isKn);
+            }
+
+            // Draw warm satellite terrain background with smooth camera zoom
+            ctx.fillStyle = '#1c1917';
+            ctx.fillRect(0, 0, 1080, 1920);
+            const bgImg = isMapDoc ? (mapImg || cardImgs[idx]) : (cardImgs[idx] || mapImg);
+            if (bgImg) {
+              const s = 1.05 + (el / 45.0) * 0.22;
+              const ox = Math.sin(el * 0.35) * 35;
+              const oy = Math.cos(el * 0.25) * 35;
+              ctx.drawImage(bgImg, (1080 - 1080 * s) / 2 + ox, (1920 - 1920 * s) / 2 + oy, 1080 * s, 1920 * s);
+            }
+            // Warm amber documentary color grade tint
+            ctx.fillStyle = 'rgba(180, 83, 9, 0.18)';
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            if (isMapDoc) {
+              drawMapOverlay(prog, idx, scenes[idx].pin, scenes[idx].year, cardImgs[idx], scenes[idx].mainBig);
+            }
+            drawTopLeftHeadlines(scenes[idx].topSmall, scenes[idx].mainBig, scenes[idx].narration, prog);
+
+            // Top progress bar
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            ctx.fillRect(0, 0, 1080, 10);
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(0, 0, (Math.min(el, 45) / 45) * 1080, 10);
+
+            if (el >= 45.0) { res(); return; }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+
+        osc.stop(); rec.stop();
+        await done;
       } catch (err) {
         addLog('Error: ' + err.message, 'ai');
         timerEl.textContent = 'Error';
       } finally {
         clearInterval(timerInt);
-        clearAttachment();
         goBtn.disabled = false;
       }
     }
