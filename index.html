@@ -1,10 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b14" />
-  <title>Delta AI Studio — Map Documentary & Kannada 45s Reels</title>
+  <title>Delta AI Studio — 100% ಕನ್ನಡ ಭಾವನಾತ್ಮಕ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ</title>
   <style>
     :root { --bg: #070b14; --panel: #111827; --card: #1e293b; --text: #f8fafc; --accent: #facc15; --ok: #10b981; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Noto Sans Kannada', sans-serif; }
@@ -20,7 +20,7 @@
     @media (max-width: 850px) { .main { grid-template-columns: 1fr; } .preview-side { height: 52vh; } }
     .left-side { display: flex; flex-direction: column; border-right: 1px solid var(--border); overflow: hidden; }
     #log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { padding: 10px 13px; border-radius: 10px; max-width: 94%; white-space: pre-wrap; line-height: 1.45; font-size: 14px; word-wrap: break-word; }
+    .msg { padding: 10px 13px; border-radius: 10px; max-width: 94%; white-space: pre-wrap; line-height: 1.5; font-size: 14px; word-wrap: break-word; }
     .user { background: #0284c7; align-self: flex-end; color: #fff; }
     .ai { background: var(--card); border: 1px solid var(--border); align-self: flex-start; }
     .bar { display: flex; gap: 6px; padding: 10px; background: var(--panel); border-top: 1px solid var(--border); align-items: center; }
@@ -35,14 +35,11 @@
 <body>
   <header>
     <span class="brand">DELTA AI</span>
-    <span class="badge">MAP DOCUMENTARY ENGINE • ಕನ್ನಡ + EN</span>
-    <select id="styleMode">
-      <option value="mapdoc">Map Documentary Reel (Belagavi Viral Style)</option>
-      <option value="cinematic">Full-Screen Cinematic Reel</option>
-    </select>
-    <select id="lang">
-      <option value="kn">ಕನ್ನಡ (Kannada Voice + Bold Captions)</option>
-      <option value="en">English (Documentary Voice + Captions)</option>
+    <span class="badge">100% ಕನ್ನಡ ಧ್ವನಿ • EMOTIONAL MODE</span>
+    <select id="emotion">
+      <option value="dramatic">ಭಾವನಾತ್ಮಕ & ರೋಚಕ (Emotional & Dramatic)</option>
+      <option value="pride">ಹೆಮ್ಮೆ & ವೀರತ್ವ (Proud & Heroic)</option>
+      <option value="mystery">ರಹಸ್ಯ & ಕುತೂಹಲ (Deep Mystery)</option>
     </select>
     <select id="provider">
       <option value="free">Built-in Free AI (Zero Key Needed)</option>
@@ -51,23 +48,23 @@
     </select>
     <input type="text" id="apiKey" placeholder="No key needed (optional)" style="width: 175px;" />
     <button class="sec" onclick="saveKey()">Save</button>
-    <span id="timer" style="font-size:12px; color:#facc15; margin-left:auto; font-weight:700;">Ready</span>
+    <span id="timer" style="font-size:12px; color:#facc15; margin-left:auto; font-weight:700;">ಸಿದ್ಧವಾಗಿದೆ</span>
   </header>
 
   <div class="main">
     <section class="left-side">
       <div id="log"></div>
       <div class="bar">
-        <button class="sec" onclick="startVoice()">Mic</button>
-        <input type="text" id="topic" placeholder="Enter any place name (e.g., 'Hubballi Dharwad', 'ಹಂಪಿ', 'Mysuru', 'Uttara Kannada')..." onkeydown="if(event.key==='Enter') run()" />
-        <button id="goBtn" onclick="run()">Create Map Reel</button>
+        <button class="sec" onclick="startVoice()">ಮೈಕ್ (Mic)</button>
+        <input type="text" id="topic" placeholder="ಯಾವುದೇ ಊರು ಅಥವಾ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ (ಉದಾ: ಹುಬ್ಬಳ್ಳಿ ಧಾರವಾಡ, ಹಂಪಿ, ಮೈಸೂರು)..." onkeydown="if(event.key==='Enter') run()" />
+        <button id="goBtn" onclick="run()">ಕನ್ನಡ ರೀಲ್ ಮಾಡಿ</button>
       </div>
     </section>
 
     <section class="preview-side">
       <div class="p-head">
-        <span>1080×1920 Map Zoom + Pins + Pop-up Photo Cards + Year Counter</span>
-        <a id="dlVideo" class="dl-btn" download="delta-place-documentary.webm">Download Video</a>
+        <span>1080×1920 ಕನ್ನಡ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ (ಭಾವನಾತ್ಮಕ ಕನ್ನಡ ಧ್ವನಿ + ಮ್ಯೂಸಿಕ್)</span>
+        <a id="dlVideo" class="dl-btn" download="delta-kannada-reel.webm">ವಿಡಿಯೋ ಡೌನ್‌ಲೋಡ್</a>
       </div>
       <div class="stage">
         <canvas id="c" width="1080" height="1920"></canvas>
@@ -76,8 +73,7 @@
   </div>
 
   <script>
-    const styleEl = document.getElementById('styleMode');
-    const langEl = document.getElementById('lang');
+    const emotionEl = document.getElementById('emotion');
     const providerEl = document.getElementById('provider');
     const keyEl = document.getElementById('apiKey');
     const logEl = document.getElementById('log');
@@ -91,7 +87,7 @@
     keyEl.value = localStorage.getItem('delta_map_key') || '';
     function saveKey() {
       localStorage.setItem('delta_map_key', keyEl.value.trim());
-      addLog('API key saved locally.', 'ai');
+      addLog('API ಕೀ ಸೇವ್ ಆಗಿದೆ.', 'ai');
     }
 
     function addLog(text, role) {
@@ -104,9 +100,9 @@
 
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return alert('Speech input requires Chrome or Edge.');
+      if (!SR) return alert('Chrome ಅಥವಾ Edge ಬಳಸಿ.');
       const rec = new SR();
-      rec.lang = langEl.value === 'kn' ? 'kn-IN' : 'en-IN';
+      rec.lang = 'kn-IN';
       rec.onresult = (e) => { document.getElementById('topic').value = e.results[0][0].transcript; run(); };
       rec.start();
     }
@@ -155,31 +151,34 @@
       });
     }
 
-    async function fetchVoice(audioCtx, text, isKn) {
+    // Fetch native Kannada voice with expressive punctuation pauses
+    async function fetchKannadaVoice(audioCtx, text) {
+      const expressiveText = text
+        .replace(/!/g, '! ... ')
+        .replace(/,/g, ', ... ');
       const gHost = ['translate', 'googleapis', 'com'].join('.');
-      const seHost = ['api', 'streamelements', 'com'].join('.');
-      const urls = isKn
-        ? ['https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q=' + encodeURIComponent(text)]
-        : ['https://' + seHost + '/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(text)];
-      for (const u of urls) {
-        try {
-          const res = await fetch(u);
-          if (res.ok) return await audioCtx.decodeAudioData(await res.arrayBuffer());
-        } catch {}
-      }
+      const url = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q=' + encodeURIComponent(expressiveText);
+      try {
+        const res = await fetch(url);
+        if (res.ok) return await audioCtx.decodeAudioData(await res.arrayBuffer());
+      } catch {}
       return null;
     }
 
-    function speakFallback(text, isKn) {
+    function speakKannadaBrowser(text, emo) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const knVoice = voices.find(v => /kn-IN|kannada/i.test(v.lang + v.name));
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = isKn ? 'kn-IN' : 'en-IN';
-      u.rate = 1.02;
+      if (knVoice) u.voice = knVoice;
+      u.lang = 'kn-IN';
+      // Emotional pitch and rate modulation
+      u.pitch = emo === 'mystery' ? 0.82 : emo === 'pride' ? 1.05 : 0.94;
+      u.rate = emo === 'mystery' ? 0.92 : 1.0;
       window.speechSynthesis.speak(u);
     }
 
-    // Draw organic district boundary polygon + glowing stroke
     function drawMapOverlay(prog, idx, pinLabel, yearTag, cardImg, cardCaption) {
       const pts = [
         [340, 520], [520, 440], [720, 510], [830, 690], [780, 920],
@@ -193,7 +192,6 @@
       ctx.scale(zoom, zoom);
       ctx.translate(-540, -960);
 
-      // Warm amber/gold district highlight fill on scene 0 & 4
       ctx.beginPath();
       pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
       ctx.closePath();
@@ -210,7 +208,6 @@
       ctx.shadowBlur = 18;
       ctx.stroke();
 
-      // Animated Map Pin
       const pinX = 420 + (idx * 75) % 280;
       const pinY = 720 + (idx * 110) % 360;
       const pulse = 12 + Math.sin(prog * Math.PI * 6) * 5;
@@ -223,7 +220,6 @@
       ctx.fillStyle = '#facc15';
       ctx.fill();
 
-      // Pin Tag Pill
       if (pinLabel) {
         ctx.font = '800 32px system-ui, "Noto Sans Kannada", sans-serif';
         const tw = ctx.measureText(pinLabel).width + 36;
@@ -240,7 +236,6 @@
       }
       ctx.restore();
 
-      // Rolling Gold Year / Stat Counter Box (like 1824 -> 1857 or 13,415)
       if (yearTag) {
         const boxW = 360, boxH = 92, bx = 360, by = 1040;
         ctx.fillStyle = 'rgba(10, 15, 28, 0.88)';
@@ -250,13 +245,12 @@
         ctx.roundRect(bx, by, boxW, boxH, 14);
         ctx.fill();
         ctx.stroke();
-        ctx.font = '900 52px system-ui, sans-serif';
+        ctx.font = '900 50px system-ui, "Noto Sans Kannada", sans-serif';
         ctx.fillStyle = '#facc15';
         ctx.textAlign = 'center';
         ctx.fillText(yearTag, 540, by + 64);
       }
 
-      // Pop-Up Framed Landmark Photo Card (like Kittur / Gokak Mill / Vivekananda card)
       if (cardImg && prog > 0.12) {
         const pop = Math.min((prog - 0.12) * 5, 1);
         const cw = 390 * pop, ch = 310 * pop;
@@ -280,7 +274,6 @@
     }
 
     function drawTopLeftHeadlines(topSmall, mainBig, narration, prog) {
-      // Top-left stacked documentary titles with thick black outline (exact reference look)
       ctx.save();
       ctx.textAlign = 'left';
       ctx.lineJoin = 'round';
@@ -293,7 +286,7 @@
         ctx.fillText(topSmall, 58, 175);
       }
       if (mainBig) {
-        ctx.font = '900 66px system-ui, "Noto Sans Kannada", sans-serif';
+        ctx.font = '900 64px system-ui, "Noto Sans Kannada", sans-serif';
         ctx.lineWidth = 14;
         ctx.strokeStyle = '#000000';
         ctx.strokeText(mainBig, 58, 255);
@@ -302,7 +295,6 @@
       }
       ctx.restore();
 
-      // Bottom dynamic word-highlighted narration captions
       const g = ctx.createLinearGradient(0, 1420, 0, 1920);
       g.addColorStop(0, 'rgba(0,0,0,0)');
       g.addColorStop(1, 'rgba(0,0,0,0.92)');
@@ -340,21 +332,24 @@
       addLog(place, 'user');
       document.getElementById('topic').value = '';
 
-      const isKn = langEl.value === 'kn';
-      const isMapDoc = styleEl.value === 'mapdoc';
+      const emo = emotionEl.value;
+      const emoTone = emo === 'pride'
+        ? 'deeply proud, goosebumps-inducing, heroic Kannada storytelling with exclamation marks'
+        : emo === 'mystery'
+        ? 'suspenseful, awe-inspiring, mysterious Kannada storytelling with dramatic pauses'
+        : 'highly emotional, heartfelt, dramatic Kannada documentary narration with natural pauses and exclamation marks';
+
       const t0 = performance.now();
       timerInt = setInterval(() => { timerEl.textContent = `${((performance.now() - t0) / 1000).toFixed(1)}s`; }, 200);
 
       try {
-        addLog(isKn ? `1/3 "${place}" ಬಗ್ಗೆ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ ಸ್ಕ್ರಿಪ್ಟ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...` : `1/3 Generating 5-scene map documentary script for "${place}"...`, 'ai');
+        addLog(`1/3 "${place}" ಬಗ್ಗೆ ಭಾವನಾತ್ಮಕ ಕನ್ನಡ ಸ್ಕ್ರಿಪ್ಟ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...`, 'ai');
 
-        const sys = isKn
-          ? `Create a viral 45-second 5-scene Kannada documentary Reel about the place: "${place}". Return ONLY a valid JSON array of 5 objects:
-{"topSmall":"short 3-word Kannada subtitle","mainBig":"bold 2-word Kannada headline","pin":"short Kannada map pin name","year":"key year or number stat like 1824 or 15+","narration":"punchy 14-word Kannada voiceover script","cardPrompt":"photorealistic landmark photo prompt in English for pop-up card"}
-Output raw JSON array only.`
-          : `Create a viral 45-second 5-scene documentary Reel about the place: "${place}". Return ONLY a valid JSON array of 5 objects:
-{"topSmall":"short 3-word subtitle","mainBig":"bold 2-word headline","pin":"short map pin name","year":"key year or stat","narration":"punchy 16-word voiceover script","cardPrompt":"photorealistic landmark photo prompt"}
-Output raw JSON array only.`;
+        const sys = `You are a master Kannada documentary narrator. Create a 45-second 5-scene vertical Reel about "${place}" using ${emoTone}.
+EVERY text field except "cardPrompt" MUST be 100% pure Kannada Unicode script (ZERO English words in narration, topSmall, mainBig, or pin).
+Return ONLY a valid JSON array of 5 objects:
+{"topSmall":"3-word Kannada subtitle","mainBig":"2-word bold Kannada headline","pin":"short Kannada map pin label","year":"key year or number like 1824 or ನಂ.1","narration":"expressive, emotional 13-to-15 word Kannada voiceover sentence with natural pauses and emotion","cardPrompt":"English photorealistic landmark photo prompt"}
+Raw JSON array only.`;
 
         let scenes = null;
         try {
@@ -364,22 +359,16 @@ Output raw JSON array only.`;
         } catch {}
 
         if (!scenes || scenes.length < 5) {
-          scenes = isKn ? [
-            { topSmall: "ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯ ನಾಡು", mainBig: place, pin: place, year: "No. 1", narration: `${place} ಕೇವಲ ಒಂದು ಊರಲ್ಲ, ಇತಿಹಾಸ ಮತ್ತು ಸಂಸ್ಕೃತಿಯ ಅದ್ಭುತ ಸಂಗಮ.`, cardPrompt: `Aerial scenic landmark view of ${place} Karnataka India, golden hour photorealistic` },
-            { topSmall: "ಶತಮಾನಗಳ ಭವ್ಯ ಇತಿಹಾಸ", mainBig: "ಐತಿಹಾಸಿಕ ಪರಂಪರೆ", pin: "ಕೋಟೆ ಮತ್ತು ದೇಗುಲ", year: "1204", narration: `ನೂರಾರು ವರ್ಷಗಳ ಹಿಂದೆಯೇ ಇಲ್ಲಿನ ರಾಜರು ಭವ್ಯವಾದ ಕೋಟೆ ಮತ್ತು ದೇವಾಲಯಗಳನ್ನು ನಿರ್ಮಿಸಿದರು.`, cardPrompt: `Ancient stone temple and fort architecture in ${place} Karnataka, dramatic sunlight` },
-            { topSmall: "ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟದ ಕಿಚ್ಚು", mainBig: "ವೀರರ ನಾಡು", pin: "ಸ್ಮಾರಕ ಸ್ಥಳ", year: "1824", narration: `ಬ್ರಿಟಿಷರ ವಿರುದ್ಧ ಮೊದಲ ಬಾರಿಗೆ ಸಿಡಿದೆದ್ದ ವೀರರ ಪಾದಸ್ಪರ್ಶದಿಂದ ಈ ಮಣ್ಣು ಪವಿತ್ರವಾಗಿದೆ.`, cardPrompt: `Heroic historical monument statue in Karnataka India, dramatic cinematic lighting` },
-            { topSmall: "ಪ್ರಕೃತಿ ಮತ್ತು ಜಲಪಾತಗಳ ಸೊಬಗು", mainBig: "ಪ್ರವಾಸಿ ಸ್ವರ್ಗ", pin: "ಪ್ರಕೃತಿ ತಾಣ", year: "100%", narration: `ಹಸಿರು ಬೆಟ್ಟಗಳು ಮತ್ತು ಧುಮ್ಮಿಕ್ಕುವ ಜಲಪಾತಗಳು ಪ್ರವಾಸಿಗರನ್ನು ಕೈಬೀಸಿ ಕರೆಯುತ್ತವೆ.`, cardPrompt: `Lush green waterfall and river valley in Karnataka India, vibrant aerial photography` },
-            { topSmall: "ನಮ್ಮ ಹೆಮ್ಮೆ ನಮ್ಮ ಗುರುತು", mainBig: `ನಮ್ಮ ${place}`, pin: place, year: "ಕನ್ನಡ", narration: `ಇದು ನಮ್ಮ ಹೆಮ್ಮೆಯ ${place}. ಮುಂದಿನ ವಿಡಿಯೋ ಯಾವ ಊರಿನ ಬಗ್ಗೆ ಬೇಕು ಕಮೆಂಟ್ ಮಾಡಿ.`, cardPrompt: `Vibrant cultural festival celebration in ${place} Karnataka, warm golden light` }
-          ] : [
-            { topSmall: "Pride of Karnataka", mainBig: place, pin: place, year: "No. 1", narration: `${place} is not just a city, it is a powerhouse of history and culture.`, cardPrompt: `Aerial scenic landmark view of ${place} Karnataka India, golden hour` },
-            { topSmall: "Centuries of Heritage", mainBig: "Royal Legacy", pin: "Historic Fort", year: "1204", narration: `Centuries ago, great dynasties built magnificent forts and temples across this region.`, cardPrompt: `Ancient stone temple and fort in ${place} Karnataka, dramatic sunlight` },
-            { topSmall: "Courage & Freedom", mainBig: "Land of Heroes", pin: "Memorial Site", year: "1824", narration: `Fearless freedom fighters rose from this very soil to challenge colonial rule.`, cardPrompt: `Historical monument in Karnataka India, dramatic cinematic lighting` },
-            { topSmall: "Nature & Industry", mainBig: "Modern Hub", pin: "Scenic Valley", year: "2026", narration: `Today it blends lush waterfalls, rich cuisine, and fast-growing modern industries.`, cardPrompt: `Green valley waterfall and modern skyline in Karnataka India` },
-            { topSmall: "Our Pride Our Identity", mainBig: place, pin: place, year: "India", narration: `Share this with everyone from ${place} and comment which place we should cover next.`, cardPrompt: `Vibrant cultural celebration in ${place} Karnataka, warm light` }
+          scenes = [
+            { topSmall: "ಕರ್ನಾಟಕದ ಹೆಮ್ಮೆಯ ನಾಡು", mainBig: place, pin: place, year: "ನಂ. 1", narration: `ಕೇಳಿ... ${place} ಕೇವಲ ಒಂದು ಊರಲ್ಲ, ನಮ್ಮೆಲ್ಲರ ಎದೆಯಲ್ಲಿ ಹೆಮ್ಮೆ ತುಂಬುವ ಪುಣ್ಯಭೂಮಿ!`, cardPrompt: `Aerial scenic landmark view of ${place} Karnataka India, golden hour photorealistic` },
+            { topSmall: "ಶತಮಾನಗಳ ಭವ್ಯ ಇತಿಹಾಸ", mainBig: "ಐತಿಹಾಸಿಕ ಪರಂಪರೆ", pin: "ಕೋಟೆ ಮತ್ತು ದೇಗುಲ", year: "1204", narration: `ನೂರಾರು ವರ್ಷಗಳ ಹಿಂದೆಯೇ ಇಲ್ಲಿನ ವೀರ ರಾಜರು ಭವ್ಯವಾದ ಕೋಟೆ, ದೇವಾಲಯಗಳನ್ನು ಕಟ್ಟಿ ಮೆರೆದರು!`, cardPrompt: `Ancient stone temple and fort architecture in ${place} Karnataka, dramatic sunlight` },
+            { topSmall: "ತ್ಯಾಗ ಮತ್ತು ಬಲಿದಾನದ ನೆಲ", mainBig: "ವೀರರ ನಾಡು", pin: "ಸ್ಮಾರಕ ಸ್ಥಳ", year: "1824", narration: `ಬ್ರಿಟಿಷರ ವಿರುದ್ಧ ಎದೆಯೊಡ್ಡಿ ನಿಂತ ವೀರರ ರಕ್ತದಿಂದ ಈ ಮಣ್ಣು ಇಂದಿಗೂ ಪವಿತ್ರವಾಗಿದೆ!`, cardPrompt: `Heroic historical monument statue in Karnataka India, dramatic cinematic lighting` },
+            { topSmall: "ಪ್ರಕೃತಿ ಮತ್ತು ಸಂಸ್ಕೃತಿಯ ಸೊಬಗು", mainBig: "ಪ್ರವಾಸಿ ಸ್ವರ್ಗ", pin: "ಪ್ರಕೃತಿ ತಾಣ", year: "100%", narration: `ಹಸಿರು ಬೆಟ್ಟಗಳು, ಧುಮ್ಮಿಕ್ಕುವ ಜಲಪಾತಗಳು ಮತ್ತು ಇಲ್ಲಿನ ಜನರ ಪ್ರೀತಿ ಯಾರನ್ನೂ ಮಂತ್ರಮುಗ್ಧರನ್ನಾಗಿಸುತ್ತದೆ!`, cardPrompt: `Lush green waterfall and river valley in Karnataka India, vibrant aerial photography` },
+            { topSmall: "ನಮ್ಮ ಹೆಮ್ಮೆ ನಮ್ಮ ಗುರುತು", mainBig: `ನಮ್ಮ ${place}`, pin: place, year: "ಕನ್ನಡ", narration: `ಇದು ನಮ್ಮ ಹೆಮ್ಮೆಯ ${place}! ಈ ವಿಡಿಯೋ ಶೇರ್ ಮಾಡಿ, ಮುಂದಿನ ಊರು ಯಾವುದು ಕಮೆಂಟ್ ಮಾಡಿ!`, cardPrompt: `Vibrant cultural festival celebration in ${place} Karnataka, warm golden light` }
           ];
         }
 
-        addLog(isKn ? '2/3 ಸ್ಯಾಟಲೈಟ್ ಮ್ಯಾಪ್ + 5 ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಕಾರ್ಡ್‌ಗಳು + ಕನ್ನಡ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...' : '2/3 Rendering satellite terrain + 5 landmark cards + voiceover...', 'ai');
+        addLog('2/3 ಮ್ಯಾಪ್, 5 ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಭಾವನಾತ್ಮಕ ಕನ್ನಡ ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...', 'ai');
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const dest = audioCtx.createMediaStreamDestination();
         const imgHost = ['image', 'pollinations', 'ai'].join('.');
@@ -387,11 +376,11 @@ Output raw JSON array only.`;
 
         const mapTask = loadImg(imgBase + encodeURIComponent(`top-down satellite terrain map view of ${place} Karnataka India, warm amber gold and deep emerald green relief map, high contrast, no text`) + '?width=1080&height=1920&seed=' + Date.now() + '&nologo=true');
         const cardTasks = scenes.map((s, i) => loadImg(imgBase + encodeURIComponent(s.cardPrompt + ', photorealistic, high contrast, no text') + '?width=640&height=480&seed=' + (Date.now() + i + 10) + '&nologo=true'));
-        const voiceTasks = scenes.map(s => fetchVoice(audioCtx, s.narration, isKn));
+        const voiceTasks = scenes.map(s => fetchKannadaVoice(audioCtx, s.narration));
 
         const [mapImg, cardImgs, voices] = await Promise.all([mapTask, Promise.all(cardTasks), Promise.all(voiceTasks)]);
 
-        addLog(isKn ? '3/3 45 ಸೆಕೆಂಡ್ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ...' : '3/3 Encoding 45s Map Documentary Reel...', 'ai');
+        addLog('3/3 45 ಸೆಕೆಂಡ್ ಕನ್ನಡ ಮ್ಯಾಪ್ ಡಾಕ್ಯುಮೆಂಟರಿ ರೆಂಡರ್ ಆಗುತ್ತಿದೆ...', 'ai');
         const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
         const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
         const chunks = [];
@@ -402,23 +391,29 @@ Output raw JSON array only.`;
             dlVideo.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
             dlVideo.style.display = 'inline-block';
             const sec = ((performance.now() - t0) / 1000).toFixed(1);
-            timerEl.textContent = `Done in ${sec}s`;
-            addLog(isKn ? `ವಿಡಿಯೋ ${sec}s ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಮೇಲೆ "Download Video" ಒತ್ತಿ.` : `Video ready in ${sec}s! Click "Download Video" above.`, 'ai');
+            timerEl.textContent = `${sec}s ನಲ್ಲಿ ಸಿದ್ಧ!`;
+            addLog(`ಕನ್ನಡ ರೀಲ್ ${sec}s ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಮೇಲೆ "ವಿಡಿಯೋ ಡೌನ್‌ಲೋಡ್" ಒತ್ತಿ.`, 'ai');
             audioCtx.close();
             res();
           };
         });
 
-        // Subtle documentary bass pulse
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'triangle'; osc.frequency.value = 60.0; gain.gain.value = 0.045;
-        osc.connect(gain); gain.connect(dest); osc.start();
+        // Subtle emotional documentary drone + harmonic fifth
+        const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc1.type = 'triangle'; osc1.frequency.value = emo === 'mystery' ? 55.0 : 65.41;
+        osc2.type = 'sine'; osc2.frequency.value = emo === 'mystery' ? 82.41 : 98.0;
+        gain.gain.value = 0.035;
+        osc1.connect(gain); osc2.connect(gain); gain.connect(dest);
+        osc1.start(); osc2.start();
         rec.start();
 
         voices.forEach((buf, i) => {
           if (buf) {
             const src = audioCtx.createBufferSource();
-            src.buffer = buf; src.connect(dest);
+            src.buffer = buf;
+            // Subtle emotional pitch shift per scene (hook slightly deeper, climax slightly brighter)
+            src.playbackRate.value = (i === 0 || i === 2) ? 0.96 : 1.0;
+            src.connect(dest);
             src.start(audioCtx.currentTime + i * 9.0 + 0.15);
           }
         });
@@ -433,29 +428,24 @@ Output raw JSON array only.`;
 
             if (!voices[idx] && idx !== lastSpoken) {
               lastSpoken = idx;
-              speakFallback(scenes[idx].narration, isKn);
+              speakKannadaBrowser(scenes[idx].narration, emo);
             }
 
-            // Draw warm satellite terrain background with smooth camera zoom
             ctx.fillStyle = '#1c1917';
             ctx.fillRect(0, 0, 1080, 1920);
-            const bgImg = isMapDoc ? (mapImg || cardImgs[idx]) : (cardImgs[idx] || mapImg);
+            const bgImg = mapImg || cardImgs[idx];
             if (bgImg) {
               const s = 1.05 + (el / 45.0) * 0.22;
               const ox = Math.sin(el * 0.35) * 35;
               const oy = Math.cos(el * 0.25) * 35;
               ctx.drawImage(bgImg, (1080 - 1080 * s) / 2 + ox, (1920 - 1920 * s) / 2 + oy, 1080 * s, 1920 * s);
             }
-            // Warm amber documentary color grade tint
             ctx.fillStyle = 'rgba(180, 83, 9, 0.18)';
             ctx.fillRect(0, 0, 1080, 1920);
 
-            if (isMapDoc) {
-              drawMapOverlay(prog, idx, scenes[idx].pin, scenes[idx].year, cardImgs[idx], scenes[idx].mainBig);
-            }
+            drawMapOverlay(prog, idx, scenes[idx].pin, scenes[idx].year, cardImgs[idx], scenes[idx].mainBig);
             drawTopLeftHeadlines(scenes[idx].topSmall, scenes[idx].mainBig, scenes[idx].narration, prog);
 
-            // Top progress bar
             ctx.fillStyle = 'rgba(255,255,255,0.2)';
             ctx.fillRect(0, 0, 1080, 10);
             ctx.fillStyle = '#facc15';
@@ -467,10 +457,10 @@ Output raw JSON array only.`;
           requestAnimationFrame(tick);
         });
 
-        osc.stop(); rec.stop();
+        osc1.stop(); osc2.stop(); rec.stop();
         await done;
       } catch (err) {
-        addLog('Error: ' + err.message, 'ai');
+        addLog('ದೋಷ (Error): ' + err.message, 'ai');
         timerEl.textContent = 'Error';
       } finally {
         clearInterval(timerInt);
